@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Keuangan - SI ExBos</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="text-main">
+    <div class="flex h-screen">
+        <!-- Sidebar (rendered by shared component) -->
+    <div id="sidebar-root"></div>
+    <script src="sidebar.js"></script>
+    <script src="data-placeholder.js"></script>
+
+        <!-- Main content -->
+        <div class="main-wrapper flex-1 flex flex-col">
+            <div id="header-root"></div>
+            <script src="header.js"></script>
+
+            <main class="flex-1 overflow-y-auto main-content p-8 space-y-6">
+                <!-- Header cards row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card">
+                        <p class="text-sm text-subtle">Total Anggaran</p>
+                        <p id="total-anggaran" class="text-2xl font-semibold mt-2">Rp 0</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-sm text-subtle">Realisasi (Rp)</p>
+                        <p id="realisasi-rp" class="text-2xl font-semibold mt-2">Rp 0</p>
+                        <p id="realisasi-persen" class="text-sm text-subtle">0%</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-sm text-subtle">Sisa Anggaran</p>
+                        <p id="sisa-rp" class="text-2xl font-semibold mt-2">Rp 0</p>
+                        <p id="sisa-persen" class="text-sm text-subtle">0%</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-sm text-subtle">Capaian Target Tahun Berjalan</p>
+                        <p id="target-persen" class="text-2xl font-semibold mt-2">0%</p>
+                        <p class="text-sm text-subtle">% ke target tahunan</p>
+                    </div>
+                </div>
+
+                <!-- AI Insight Keuangan -->
+                <div id="ai-insight-card" class="card">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="text-xl">ℹ️</div>
+                            <div>
+                                <div class="text-xs text-subtle">AI Insight</div>
+                                <div id="ai-insight-title" class="font-semibold">—</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="ai-insight-badge" class="insight-badge bg-yellow-100 text-yellow-800">Perhatian</span>
+                            <a id="ai-insight-link" href="#" class="text-sm text-blue-600">Lihat detail insight</a>
+                        </div>
+                    </div>
+                    <hr class="card-title-hr" />
+                    <p id="ai-insight-text" class="text-subtle">—</p>
+                </div>
+
+                <!-- Tren Realisasi Bulanan -->
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold">Tren Realisasi Bulanan</h3>
+                        <div class="flex items-center gap-3">
+                            <select id="filter-year" class="text-sm border rounded px-2 py-1">
+                                <option>2025</option>
+                                <option>2024</option>
+                            </select>
+                            <select id="mode-toggle" class="text-sm border rounded px-2 py-1">
+                                <option value="line">Line</option>
+                                <option value="bar">Bar</option>
+                            </select>
+                        </div>
+                    </div>
+                    <hr class="card-title-hr" />
+                    <div>
+                        <canvas id="trendChart" aria-label="Grafik tren realisasi bulanan" role="img"></canvas>
+                    </div>
+                </div>
+
+                <!-- Distribusi Unit & Bidang -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold">Distribusi per Unit</h3>
+                        <hr class="card-title-hr" />
+                        <canvas id="unitDistChart" aria-label="Distribusi per unit" role="img" height="160"></canvas>
+                        <div class="mt-4">
+                            <table class="min-w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-subtle"><th>Unit</th><th class="text-right">% Serapan</th><th class="text-right">Realisasi (Rp)</th></tr>
+                                </thead>
+                                <tbody id="unit-leaderboard"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold">Distribusi per Bidang</h3>
+                        <hr class="card-title-hr" />
+                        <canvas id="bidangDistChart" aria-label="Distribusi per bidang" role="img" height="160"></canvas>
+                        <div class="mt-3 text-sm text-subtle">Badge Δ muncul jika deviasi &gt; 15%</div>
+                    </div>
+                </div>
+
+                <!-- Program/Kegiatan Bernilai Besar -->
+                <div class="card">
+                    <h3 class="font-semibold">Program / Kegiatan Bernilai Besar (Top 5)</h3>
+                    <hr class="card-title-hr" />
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 text-sm" id="program-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">Nama Program</th>
+                                    <th class="px-3 py-2 text-right">Anggaran</th>
+                                    <th class="px-3 py-2 text-right">Realisasi</th>
+                                    <th class="px-3 py-2 text-left">Unit / Bidang</th>
+                                    <th class="px-3 py-2 text-left">Status</th>
+                                    <th class="px-3 py-2 text-left">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="program-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Sticky action panel bottom-right -->
+            <!-- Floating actions removed per request; export controls available in page content -->
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot-container">
+        <div id="chat-bubble" class="fixed bottom-8 right-8 w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg z-50">
+            <span class="material-icons text-white text-3xl">auto_awesome</span>
+        </div>
+        <div id="chat-window" class="fixed bottom-28 right-8 w-96 bg-white rounded-lg shadow-2xl z-50 flex flex-col hidden transform origin-bottom-right">
+            <div class="flex justify-between items-center p-4 chatbot-header-green text-white rounded-t-lg">
+                <h3 class="font-semibold">Asisten AI</h3>
+                <button id="close-chat" class="hover:bg-teal-600 p-1 rounded-full"><span class="material-icons text-xl">close</span></button>
+            </div>
+            <div class="p-4 border-b text-center bg-gray-50">
+                <img src="https://placehold.co/80x80/14b8a6/FFFFFF?text=AI" alt="AI Avatar" class="w-20 h-20 rounded-full mx-auto mb-2 border-4 border-white shadow">
+                <h4 class="font-semibold text-main">Asisten AI SI ExBos</h4>
+                <p class="text-xs text-subtle">Saya siap membantu Anda menemukan data dari dasbor ini.</p>
+            </div>
+            <div id="chat-body" class="flex-1 p-4 space-y-4 overflow-y-auto" style="height: 300px;"></div>
+            <div class="p-4 border-t">
+                <div class="flex items-center bg-gray-100 rounded-lg p-2">
+                    <input id="chat-input" type="text" placeholder="Ketik pertanyaan Anda..." class="flex-1 bg-transparent border-none focus:ring-0 text-sm">
+                    <button id="send-btn" class="ml-2 text-teal-500 hover:text-teal-600"><span class="material-icons">send</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="data-placeholder.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="main.js"></script>
+    <script src="keuangan.js"></script>
+</body>
+</html>

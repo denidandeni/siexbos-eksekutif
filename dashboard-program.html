@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program & Kegiatan Dashboard - SI ExBos DISPORA DKI Jakarta</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+
+<body class="bg-gray-50 font-inter">
+    <!-- Sidebar will be injected here -->
+    <div id="sidebar-root"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper transition-all duration-300">
+    <!-- Shared Header -->
+    <div id="header-root"></div>
+    <script src="header.js"></script>
+
+        <!-- Main Content Area -->
+        <div class="pt-28 p-6 space-y-8">
+            
+            <!-- Section 1: Rencana Strategis & Tahunan -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-purple-100 p-2 rounded-lg">
+                            <span class="material-icons text-purple-600">timeline</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Rencana Strategis & Tahunan</h2>
+                            <p class="text-gray-600 text-sm">Roadmap dan sasaran strategis DISPORA 2025-2026</p>
+                        </div>
+                    </div>
+                    <button class="text-purple-600 hover:text-purple-800 text-sm font-medium">Lihat Detail →</button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Strategic Summary Cards -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="bg-blue-100 p-2 rounded-lg">
+                                <span class="material-icons text-blue-600 text-sm">sports</span>
+                            </div>
+                            <span class="text-2xl font-bold text-blue-600">4</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Program Strategis</h3>
+                        <p class="text-gray-600 text-sm">Target nasional & regional</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="bg-green-100 p-2 rounded-lg">
+                                <span class="material-icons text-green-600 text-sm">track_changes</span>
+                            </div>
+                            <span class="text-2xl font-bold text-green-600">24</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Kegiatan Prioritas</h3>
+                        <p class="text-gray-600 text-sm">Lintas bidang & unit</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="bg-orange-100 p-2 rounded-lg">
+                                <span class="material-icons text-orange-600 text-sm">location_city</span>
+                            </div>
+                            <span class="text-2xl font-bold text-orange-600">7</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Unit Pelaksana</h3>
+                        <p class="text-gray-600 text-sm">Dinas, Sudin, PPOP, GR</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="bg-indigo-100 p-2 rounded-lg">
+                                <span class="material-icons text-indigo-600 text-sm">account_balance_wallet</span>
+                            </div>
+                            <span class="text-2xl font-bold text-indigo-600">750M</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Total Anggaran</h3>
+                        <p class="text-gray-600 text-sm">Periode 2025-2026</p>
+                    </div>
+                </div>
+
+                <!-- Strategic Roadmap -->
+                <div class="card">
+                    <h3 class="font-semibold text-gray-900 mb-6">Roadmap Strategis 2025-2026</h3>
+                    <div class="h-64">
+                        <canvas id="roadmapChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Target & KPI -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 p-2 rounded-lg">
+                            <span class="material-icons text-green-600">track_changes</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Target & KPI</h2>
+                            <p class="text-gray-600 text-sm">Indikator kinerja utama per bidang</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" id="kpi-filter">
+                            <option>Semua Bidang</option>
+                            <option>Pemuda</option>
+                            <option>Olahraga</option>
+                            <option>Sarpras</option>
+                            <option>Sekretariat</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- KPI Cards -->
+                    <div class="card kpi-card" data-kpi="keuangan">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-blue-100 p-2 rounded-lg">
+                                <span class="material-icons text-blue-600 text-sm">account_balance_wallet</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-blue-600">87%</div>
+                                <div class="text-xs text-gray-500">vs 85% target</div>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Serapan Anggaran</h3>
+                        <div class="bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-blue-500 h-2 rounded-full transition-all duration-1000" style="width: 87%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">651.5M dari 750M</p>
+                    </div>
+
+                    <div class="card kpi-card" data-kpi="kegiatan">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-green-100 p-2 rounded-lg">
+                                <span class="material-icons text-green-600 text-sm">event</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-green-600">92%</div>
+                                <div class="text-xs text-gray-500">vs 90% target</div>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Kegiatan Selesai</h3>
+                        <div class="bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-green-500 h-2 rounded-full transition-all duration-1000" style="width: 92%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">22 dari 24 kegiatan</p>
+                    </div>
+
+                    <div class="card kpi-card" data-kpi="sdm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-purple-100 p-2 rounded-lg">
+                                <span class="material-icons text-purple-600 text-sm">people</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-purple-600">78%</div>
+                                <div class="text-xs text-gray-500">vs 80% target</div>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Partisipasi SDM</h3>
+                        <div class="bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-purple-500 h-2 rounded-full transition-all duration-1000" style="width: 78%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">156 dari 200 target</p>
+                    </div>
+
+                    <div class="card kpi-card" data-kpi="fasilitas">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="bg-orange-100 p-2 rounded-lg">
+                                <span class="material-icons text-orange-600 text-sm">business</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-orange-600">65%</div>
+                                <div class="text-xs text-gray-500">vs 70% target</div>
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-2">Fasilitas Baru</h3>
+                        <div class="bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-orange-500 h-2 rounded-full transition-all duration-1000" style="width: 65%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">13 dari 20 fasilitas</p>
+                    </div>
+                </div>
+
+                <!-- KPI Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Capaian KPI per Bidang</h3>
+                        <div class="h-64">
+                            <canvas id="kpiBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Total Capaian Target</h3>
+                        <div class="h-64">
+                            <canvas id="kpiDonutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Realisasi Kegiatan -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-100 p-2 rounded-lg">
+                            <span class="material-icons text-blue-600">done_all</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Realisasi Kegiatan</h2>
+                            <p class="text-gray-600 text-sm">Kegiatan yang telah terlaksana</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" id="unit-filter">
+                            <option>Semua Unit</option>
+                            <option>Dinas Pusat</option>
+                            <option>Sudin Jakarta Selatan</option>
+                            <option>Sudin Jakarta Utara</option>
+                            <option>Sudin Jakarta Barat</option>
+                            <option>Sudin Jakarta Timur</option>
+                            <option>PPOP</option>
+                            <option>Gelanggang Remaja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Realisasi Table -->
+                    <div class="card col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-gray-900">Daftar Kegiatan Selesai</h3>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">22 Kegiatan</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-3 font-medium text-gray-700">Kegiatan</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Unit</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Tanggal Selesai</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Output</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="realisasi-table">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Distribution Chart -->
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Distribusi per Unit</h3>
+                        <div class="h-64">
+                            <canvas id="distribusiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Progres Kegiatan Berjalan -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-yellow-100 p-2 rounded-lg">
+                            <span class="material-icons text-yellow-600">hourglass_empty</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Progres Kegiatan Berjalan</h2>
+                            <p class="text-gray-600 text-sm">Kegiatan dalam tahap pelaksanaan</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">On Track: 8</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Delayed: 3</span>
+                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">At Risk: 1</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Kegiatan Prioritas</h3>
+                        <div class="space-y-4" id="progress-activities">
+                            <!-- Progress items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Timeline Penyelesaian</h3>
+                        <div class="h-64">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Kegiatan Tertunda/Bermasalah -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-red-100 p-2 rounded-lg">
+                            <span class="material-icons text-red-600">report_problem</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Kegiatan Tertunda/Bermasalah</h2>
+                            <p class="text-gray-600 text-sm">Kegiatan yang memerlukan perhatian khusus</p>
+                        </div>
+                    </div>
+                    <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700">
+                        Buat Tindak Lanjut
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Daftar Kegiatan Tertunda</h3>
+                        <div class="space-y-4" id="delayed-activities">
+                            <!-- Delayed activities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Rekomendasi AI</h3>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                            <div class="flex items-start space-x-3">
+                                <span class="material-icons text-yellow-600 mt-1">lightbulb</span>
+                                <div>
+                                    <h4 class="font-medium text-yellow-800 mb-2">Rekomendasi Tindakan</h4>
+                                    <ul class="text-sm text-yellow-700 space-y-1">
+                                        <li>• Realokasi anggaran dari program surplus</li>
+                                        <li>• Percepatan proses tender di Jakarta Timur</li>
+                                        <li>• Koordinasi dengan Bappeda untuk revisi timeline</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-48">
+                            <canvas id="issuesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Disposisi Eksekutif -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-purple-100 p-2 rounded-lg">
+                            <span class="material-icons text-purple-600">assignment_ind</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Disposisi Eksekutif</h2>
+                            <p class="text-gray-600 text-sm">Instruksi dan arahan pimpinan</p>
+                        </div>
+                    </div>
+                    <button class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700">
+                        <span class="material-icons text-sm mr-1">add</span>
+                        Buat Disposisi
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="card col-span-2">
+                        <h3 class="font-semibold text-gray-900 mb-4">Disposisi Terbaru</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-3 font-medium text-gray-700">No. Disposisi</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Instruksi</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Unit</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Status</th>
+                                        <th class="text-left py-3 font-medium text-gray-700">Deadline</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="disposisi-table">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Progress Stacked</h3>
+                        <div class="h-64">
+                            <canvas id="disposisiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Surat Masuk Penting -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-100 p-2 rounded-lg">
+                            <span class="material-icons text-blue-600">mark_email_unread</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Surat Masuk Penting</h2>
+                            <p class="text-gray-600 text-sm">Surat yang memerlukan perhatian pimpinan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">
+                            <span class="material-icons text-xs mr-1">priority_high</span>
+                            3 Urgent
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 font-medium text-gray-700">Tanggal</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Asal Surat</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Nomor Surat</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Perihal</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Prioritas</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Status</th>
+                                    <th class="text-left py-3 font-medium text-gray-700">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="surat-table">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Status Tindak Lanjut Disposisi -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 p-2 rounded-lg">
+                            <span class="material-icons text-green-600">fact_check</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Status Tindak Lanjut Disposisi</h2>
+                            <p class="text-gray-600 text-sm">Monitoring progres dan leaderboard unit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Statistik Progress</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Selesai</span>
+                                <span class="font-semibold text-green-600">68%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 68%"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Dalam Proses</span>
+                                <span class="font-semibold text-blue-600">25%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 25%"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Belum Diproses</span>
+                                <span class="font-semibold text-red-600">7%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full" style="width: 7%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Timeline Disposisi</h3>
+                        <div class="h-64">
+                            <canvas id="disposisiTimelineChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Leaderboard Unit</h3>
+                        <div class="space-y-3" id="leaderboard">
+                            <!-- Leaderboard will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Floating Action Bar -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="chat-bubble" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
+            <div class="text-center">
+                <span class="material-icons text-lg">smart_toy</span>
+                <div class="text-xs font-medium">Tanya</div>
+                <div class="text-xs">SI ExBos</div>
+            </div>
+        </button>
+    </div>
+
+    <!-- Enhanced Chat Window -->
+    <div id="chat-window" class="fixed bottom-24 right-6 w-96 h-[500px] bg-white rounded-xl shadow-2xl border border-gray-200 z-50 hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 rounded-t-xl flex items-center justify-between">
+            <div class="flex items-center">
+                <span class="material-icons mr-2">smart_toy</span>
+                <div>
+                    <span class="font-semibold">AI Assistant SI ExBos</span>
+                    <div class="text-xs opacity-90">Tanya tentang program & kegiatan</div>
+                </div>
+            </div>
+            <button id="close-chat" class="text-white hover:text-gray-200">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div id="chat-body" class="h-80 p-4 overflow-y-auto bg-gray-50">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Contoh: program apa yang belum tercapai di Sudin Jakarta Barat?" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="send-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    <span class="material-icons text-sm">send</span>
+                </button>
+            </div>
+            <div class="mt-2 flex space-x-1">
+                <button class="bg-gray-100 hover:bg-gray-200 text-xs px-2 py-1 rounded-full text-gray-600" onclick="quickQuestion('Status kegiatan Jakarta Timur')">
+                    Status Jakarta Timur
+                </button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-xs px-2 py-1 rounded-full text-gray-600" onclick="quickQuestion('Disposisi yang tertunda')">
+                    Disposisi Tertunda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data-placeholder.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="main.js"></script>
+    <script src="dashboard-program.js"></script>
+</body>
+</html>

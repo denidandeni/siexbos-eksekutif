@@ -1,0 +1,359 @@
+/* SI ExBos - Shared Styles */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Sidebar dark theme for accessibility */
+aside.sidebar-dark {
+    background-color: #334155; /* base color requested */
+    color: #E6EEF8; /* light text for contrast */
+    box-shadow: none;
+    width: 80px; /* collapsed width (matches w-20) */
+    transition: width 0.18s ease, background-color .15s ease;
+    overflow: visible; /* allow labels to show when expanded */
+    z-index: 2000;
+}
+
+aside.sidebar-dark .material-icons {
+    color: #E6EEF8;
+}
+
+aside.sidebar-dark .avatar-icon {
+    color: #10B981; /* subtle accent for avatar/icon */
+    background: #0f1724; /* solid background */
+    padding: 8px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 10px 0;
+}
+
+aside.sidebar-dark .nav-item {
+    color: #DCEAF6; /* medium-light for non-active icons */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .15s ease, color .15s ease, width .15s ease, padding .15s ease;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    padding: 6px; /* small hit area */
+    box-sizing: border-box;
+    white-space: nowrap;
+    position: relative; /* allow active indicator */
+}
+
+/* Sidebar remains collapsed (no hover expansion) */
+aside.sidebar-dark .nav-item .nav-label {
+    display: none; /* hide labels permanently */
+}
+
+/* Collapsed state: ensure icons are centered and labels hidden */
+aside.sidebar-dark:not(:hover) .nav-item {
+    justify-content: center;
+    padding-left: 0;
+    width: 48px;
+}
+
+aside.sidebar-dark:not(:hover) .nav-item .nav-label {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+aside.sidebar-dark .nav-item .material-icons {
+    display: block;
+    margin: 0 auto;
+    line-height: 1;
+}
+
+/* Force icons to be visible in collapsed sidebar (fixes missing icons) */
+aside.sidebar-dark .nav-item > .material-icons {
+    color: #E6EEF8 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 20px;
+    display: block;
+    line-height: 1;
+}
+
+/* Layout helpers for fixed sidebar and main content */
+.main-wrapper {
+    margin-left: 80px; /* matches collapsed sidebar width (w-20) */
+    transition: margin-left 0.18s ease;
+    /* space for the fixed header so page content isn't hidden underneath */
+    padding-top: 64px; /* safe default header height (4rem) */
+}
+
+/* When sidebar is expanded on hover, push main content further */
+/* keep main-wrapper margin static; no hover push */
+/* main-wrapper default margin-left handles spacing */
+
+/* small screens: keep sidebar compact and avoid large hover expansion */
+@media (max-width: 768px) {
+    .main-wrapper { margin-left: 56px; }
+    aside.fixed:hover ~ .main-wrapper { margin-left: 56px; }
+}
+
+@media (max-width: 768px) {
+    /* smaller header height / left offset on mobile sizes */
+    .main-wrapper { padding-top: 56px; }
+}
+
+/* Ensure header (fixed) does not span under the sidebar — shift it to align with main-wrapper */
+.main-wrapper header.fixed,
+.main-wrapper header[role="banner"] {
+    left: 80px; /* same as collapsed sidebar width */
+    width: calc(100% - 80px);
+    transition: left 0.18s ease, width 0.18s ease;
+    height: 64px; /* explicit header height to match .main-wrapper padding-top */
+    z-index: 1500; /* above main content but below sidebar (sidebar uses 2000) */
+}
+
+/* No hover-based header shifting; header stays aligned with collapsed sidebar */
+
+
+/* Small screens: keep header spanning full width but with left offset 56 */
+@media (max-width: 768px) {
+    .main-wrapper header.fixed,
+    .main-wrapper header[role="banner"] {
+        left: 56px;
+        width: calc(100% - 56px);
+    }
+}
+
+
+aside.sidebar-dark .avatar-icon {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Active state: subtle bg with left accent bar */
+aside.sidebar-dark .nav-item.active {
+    background: #1f2937; /* solid active background */
+    color: #FFFFFF;
+}
+
+/* Left accent indicator for active item */
+aside.sidebar-dark .nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 40%;
+    background: #2563EB; /* solid blue accent */
+    border-radius: 2px;
+}
+
+/* Hover/focus state: consistent subtle background */
+aside.sidebar-dark .nav-item:focus,
+aside.sidebar-dark .nav-item:hover {
+    outline: none;
+    background: #0b1220; /* solid hover background */
+    color: #F8FBFF;
+}
+
+/* Ensure icons use the sidebar foreground color for consistent contrast */
+aside.sidebar-dark .nav-item .material-icons {
+    color: currentColor; /* inherit from .nav-item color */
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: none; /* removed card shadow */
+    padding: 24px;
+}
+
+.main-content {
+    padding: 32px;
+}
+
+.text-main {
+    color: #334155;
+}
+
+.text-subtle {
+    color: #64748b;
+}
+
+.kpi-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+/* Chatbot Styles */
+#chat-bubble {
+    transition: transform 0.2s ease-in-out;
+    background: linear-gradient(135deg, #22c55e 60%, #16a34a 100%) !important;
+    box-shadow: 0 8px 24px rgba(34,197,94,0.25);
+    border: 2px solid #22c55e;
+}
+
+#chat-bubble:hover {
+    transform: scale(1.1) rotate(-3deg);
+    box-shadow: 0 12px 32px rgba(34,197,94,0.35);
+    filter: brightness(1.1);
+}
+
+/* Chatbot header gradient */
+.chatbot-header-green {
+    background: linear-gradient(135deg, #22c55e 60%, #16a34a 100%) !important;
+}
+
+#chat-bubble:hover {
+    transform: scale(1.1);
+}
+
+#chat-window {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.chat-message {
+    max-width: 80%;
+}
+
+.typing-indicator span {
+    height: 8px;
+    width: 8px;
+    float: left;
+    margin: 0 1px;
+    background-color: #9E9EA1;
+    display: block;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: 1s blink infinite .3333s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Summary Modal Styles */
+#summary-modal-overlay {
+    transition: opacity 0.3s ease-in-out;
+}
+
+#summary-modal-content {
+     transition: transform 0.3s ease-in-out;
+}
+
+/* AI Insight styles */
+.ai-insight-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.insight-box {
+    background: #F8F9FA; /* light gray background */
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.insight-icon {
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.insight-text {
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.insight-good .insight-icon,
+.insight-good .insight-text {
+    color: #64748b; /* green */
+}
+
+.insight-warning .insight-icon,
+.progress-track {
+    background: #eef2f7;
+    border-radius: 9999px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.progress-fill-green {
+    background: #16A34A;
+    height: 100%;
+}
+
+.progress-fill-orange {
+    background: #F97316;
+    height: 100%;
+}
+
+.small-badge {
+    background: #DFF7ED; /* solid light green */
+    color: #065f46;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.insight-warning .insight-text {
+    color: #64748b; /* red */
+}
+
+.insight-crit .insight-icon,
+.insight-crit .insight-text {
+    color: #64748b; /* red */
+}
+
+/* Card title separator */
+.card-title-hr {
+    border: none;
+    margin-bottom: 12px;
+    height: 1px;
+    background: #eef2f7;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+/* (Removed .table-row-gap) All tables now use Tailwind-style spacing */
+/* Nonaktifkan semua shadow hanya untuk tabel dengan class table-no-shadow */
+.table-no-shadow,
+.table-no-shadow * {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    filter: none !important;
+}
+
+/* Keuangan page specific styles */
+.insight-badge {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.sticky-panel {
+    position: sticky;
+    top: 20px;
+}

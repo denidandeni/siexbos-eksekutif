@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit & Lembaga - SI ExBos DISPORA DKI Jakarta</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="bg-gray-50 font-inter">
+    <!-- Sidebar will be injected here -->
+    <div id="sidebar-root"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper transition-all duration-300">
+    <!-- Shared Header -->
+    <div id="header-root"></div>
+    <script src="header.js"></script>
+
+    <!-- Main Content Area -->
+    <div class="p-6 space-y-8">
+            
+            <!-- Section 1: Profil Unit/Lembaga -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-purple-100 p-2 rounded-lg">
+                            <span class="material-icons text-purple-600">account_balance</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Profil Unit/Lembaga</h2>
+                            <p class="text-gray-600 text-sm">Informasi dasar unit dan penanggung jawab</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="unit-profiles">
+                    <!-- Unit profile cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Section 2: Data Keuangan per Unit -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 p-2 rounded-lg">
+                            <span class="material-icons text-green-600">account_balance_wallet</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Data Keuangan per Unit</h2>
+                            <p class="text-gray-600 text-sm">Anggaran dan realisasi keuangan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Financial Chart -->
+                    <div class="card col-span-2">
+                        <h3 class="font-semibold text-gray-900 mb-4">Realisasi Anggaran per Unit</h3>
+                        <div class="h-64">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Ranking -->
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Ranking Realisasi</h3>
+                        <div class="space-y-3" id="budget-ranking">
+                            <!-- Ranking will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Kegiatan & Program -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-blue-100 p-2 rounded-lg">
+                            <span class="material-icons text-blue-600">event_note</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Kegiatan & Program</h2>
+                            <p class="text-gray-600 text-sm">Status pelaksanaan kegiatan per unit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Status Kegiatan per Unit</h3>
+                        <div class="h-64">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Program Unggulan</h3>
+                        <div class="space-y-4" id="featured-programs">
+                            <!-- Featured programs will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Capaian Kinerja (KPI) -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-orange-100 p-2 rounded-lg">
+                            <span class="material-icons text-orange-600">track_changes</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Capaian Kinerja (KPI)</h2>
+                            <p class="text-gray-600 text-sm">Indikator kinerja utama per unit</p>
+                        </div>
+                    </div>
+                    <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" id="kpi-period">
+                        <option>Q3 2025</option>
+                        <option>Q2 2025</option>
+                        <option>Q1 2025</option>
+                        <option>Tahunan 2025</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="card col-span-2">
+                        <h3 class="font-semibold text-gray-900 mb-4">Tren Capaian KPI per Kuartal</h3>
+                        <div class="h-64">
+                            <canvas id="kpiTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Leaderboard KPI</h3>
+                        <div class="space-y-3" id="kpi-leaderboard">
+                            <!-- KPI leaderboard will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Fasilitas & Sumber Daya -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-indigo-100 p-2 rounded-lg">
+                            <span class="material-icons text-indigo-600">domain</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Fasilitas & Sumber Daya</h2>
+                            <p class="text-gray-600 text-sm">Inventaris dan status penggunaan fasilitas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Status Penggunaan Fasilitas</h3>
+                        <div class="space-y-4" id="facility-usage">
+                            <!-- Facility usage will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Inventaris Utama</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-2 font-medium text-gray-700">Unit</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Fasilitas</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Kondisi</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Kapasitas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table">
+                                    <!-- Inventory data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Disposisi & Surat Masuk -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-purple-100 p-2 rounded-lg">
+                            <span class="material-icons text-purple-600">assignment_ind</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Disposisi & Surat Masuk</h2>
+                            <p class="text-gray-600 text-sm">Instruksi pimpinan dan surat masuk per unit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Status Disposisi per Unit</h3>
+                        <div class="space-y-3" id="disposisi-status">
+                            <!-- Disposisi status will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Surat Masuk Penting</h3>
+                        <div class="space-y-3" id="important-letters">
+                            <!-- Important letters will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Kolaborasi & Kemitraan -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-teal-100 p-2 rounded-lg">
+                            <span class="material-icons text-teal-600">handshake</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Kolaborasi & Kemitraan</h2>
+                            <p class="text-gray-600 text-sm">Partner eksternal dan event kolaborasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Partner Aktif</h3>
+                        <div class="space-y-3" id="partners-list">
+                            <!-- Partners will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="card col-span-2">
+                        <h3 class="font-semibold text-gray-900 mb-4">Timeline Event Kolaborasi</h3>
+                        <div class="h-64">
+                            <canvas id="collaborationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Perbandingan Antar Unit -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-red-100 p-2 rounded-lg">
+                            <span class="material-icons text-red-600">compare_arrows</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Perbandingan Antar Unit</h2>
+                            <p class="text-gray-600 text-sm">Analisis komparatif performa unit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Perbandingan Performa</h3>
+                        <div class="h-64">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 class="font-semibold text-gray-900 mb-4">Tabel Komparatif</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-2 font-medium text-gray-700">Unit</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Realisasi (%)</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Kegiatan</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">KPI</th>
+                                        <th class="text-left py-2 font-medium text-gray-700">Rank</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comparison-table">
+                                    <!-- Comparison data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Performers -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card text-center">
+                        <div class="bg-yellow-100 p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                            <span class="material-icons text-yellow-600 text-xl">emoji_events</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Realisasi Keuangan Terbaik</h4>
+                        <p class="text-2xl font-bold text-yellow-600" id="best-budget">PPOP</p>
+                        <p class="text-sm text-gray-600"><span id="best-budget-desc">-</span></p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="bg-green-100 p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                            <span class="material-icons text-green-600 text-xl">assignment_turned_in</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Kegiatan Terbanyak</h4>
+                        <p class="text-2xl font-bold text-green-600" id="best-activity">Dinas Pusat</p>
+                        <p class="text-sm text-gray-600"><span id="best-activity-desc">-</span></p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="bg-blue-100 p-3 rounded-full w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+                            <span class="material-icons text-blue-600 text-xl">trending_up</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-1">KPI Tertinggi</h4>
+                        <p class="text-2xl font-bold text-blue-600" id="best-kpi">Sudin Jaksel</p>
+                        <p class="text-sm text-gray-600"><span id="best-kpi-desc">-</span></p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Floating Action Bar -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="chat-bubble" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
+            <div class="text-center">
+                <span class="material-icons text-lg">smart_toy</span>
+                <div class="text-xs font-medium">Tanya</div>
+                <div class="text-xs">SI ExBos</div>
+            </div>
+        </button>
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="fixed bottom-24 right-6 w-96 h-[500px] bg-white rounded-xl shadow-2xl border border-gray-200 z-50 hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 rounded-t-xl flex items-center justify-between">
+            <div class="flex items-center">
+                <span class="material-icons mr-2">smart_toy</span>
+                <div>
+                    <span class="font-semibold">AI Assistant SI ExBos</span>
+                    <div class="text-xs opacity-90">Tanya tentang unit & lembaga</div>
+                </div>
+            </div>
+            <button id="close-chat" class="text-white hover:text-gray-200">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div id="chat-body" class="h-80 p-4 overflow-y-auto bg-gray-50">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" placeholder="Contoh: mana unit dengan realisasi keuangan tertinggi?" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="send-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    <span class="material-icons text-sm">send</span>
+                </button>
+            </div>
+            <div class="mt-2 flex space-x-1">
+                <button class="bg-gray-100 hover:bg-gray-200 text-xs px-2 py-1 rounded-full text-gray-600" onclick="quickQuestion('Ranking realisasi anggaran')">
+                    Ranking Anggaran
+                </button>
+                <button class="bg-gray-100 hover:bg-gray-200 text-xs px-2 py-1 rounded-full text-gray-600" onclick="quickQuestion('KPI tertinggi per unit')">
+                    KPI Terbaik
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data-placeholder.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="unit-lembaga.js" defer></script>
+</body>
+</html>
